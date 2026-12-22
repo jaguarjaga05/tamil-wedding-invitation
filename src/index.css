@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon-950: #170609;
+  --color-maroon-900: #2b0b11;
+  --color-maroon-800: #46121b;
+  --color-maroon-700: #661926;
+  --color-gold-300: #f1d898;
+  --color-gold-400: #dfb560;
+  --color-gold-500: #c8963e;
+  --color-gold-600: #9f7024;
+  --color-ivory-50: #fffdf7;
+  --color-ivory-100: #fbf4e4;
+  --color-ivory-200: #f0e3c7;
+  --color-sandalwood: #b88c52;
+  --color-jasmine: #faf8f2;
+  --color-marigold: #e67f1d;
+  --color-kumkum: #a91b22;
+
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-tamil: "Noto Serif Tamil", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #170609;
+    color: #fbf4e4;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #170609;
+    color: #fbf4e4;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: pan-y;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Editorial surface treatments with subtle silk/sandalwood warmth */
+.glass-mandapam {
+  background: linear-gradient(
+    160deg,
+    rgba(43, 11, 17, 0.72) 0%,
+    rgba(23, 6, 9, 0.82) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(223, 181, 96, 0.28);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(241, 216, 152, 0.22);
+}
+
+.parchment-panel {
+  background:
+    radial-gradient(circle at top center, rgba(255, 250, 238, 0.96) 0%, rgba(244, 231, 203, 0.96) 100%);
+  border: 1px solid rgba(159, 112, 36, 0.35);
+  box-shadow:
+    0 20px 55px rgba(23, 6, 9, 0.32),
+    inset 0 0 0 6px rgba(244, 231, 203, 0.55),
+    inset 0 0 0 7px rgba(159, 112, 36, 0.25);
+  color: #3a1219;
+}
+
+.silk-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 181, 96, 0.75) 50%,
+    transparent 100%
+  );
+}
+
+.scrim-vignette {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(23, 6, 9, 0) 32%, rgba(23, 6, 9, 0.62) 100%),
+    linear-gradient(180deg, rgba(23, 6, 9, 0.68) 0%, rgba(23, 6, 9, 0) 20%, rgba(23, 6, 9, 0) 76%, rgba(23, 6, 9, 0.85) 100%);
+}
+
+/* Smooth float animation for fallback petals & scroll prompt */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 48px), 112vh, 0) rotate(520deg);
+    opacity: 0;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 2.8s ease-in-out infinite;
+}
+
+.petal-fallback {
+  animation-name: petalDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gentle-float,
+  .petal-fallback {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #170609;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9f7024, #dfb560, #9f7024);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f1d898;
+}

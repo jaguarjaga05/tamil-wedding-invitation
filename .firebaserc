@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "psychic-base-14flp",
+    "production": "psychic-base-14flp"
+  }
+}
